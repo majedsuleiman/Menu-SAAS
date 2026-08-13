@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-radius: 14px;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-cream-100 text-ink-800 antialiased;
+  font-feature-settings: 'cv02', 'cv03', 'cv11';
+  font-family: 'Inter', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+}
+
+html[dir='rtl'] body {
+  font-family: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+}
+
+/* Selection */
+::selection {
+  background: rgba(16, 185, 129, 0.18);
+  color: #064e3b;
+}
+
+/* Scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 21, 0.14);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 21, 0.24);
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-5xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .heading-1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-ink-900 leading-[1.05];
+  }
+
+  .heading-2 {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink-900 leading-[1.1];
+  }
+
+  .heading-3 {
+    @apply text-2xl sm:text-3xl font-semibold tracking-tight text-ink-900;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-brand-100 bg-brand-50/70 px-3 py-1 text-xs font-medium uppercase tracking-wider text-brand-700;
+  }
+
+  .lead {
+    @apply text-lg sm:text-xl text-ink-500 leading-relaxed;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100/70 bg-white shadow-soft;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-soft-md hover:-translate-y-0.5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink-900 text-cream-50 hover:bg-ink-800 shadow-soft;
+  }
+
+  .btn-brand {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-soft;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-ink-800 border border-ink-100 hover:border-ink-200 hover:bg-ink-50/40;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100/60;
+  }
+
+  .btn-sm {
+    @apply text-sm px-3 py-2;
+  }
+
+  .btn-md {
+    @apply text-sm px-4 py-2.5;
+  }
+
+  .btn-lg {
+    @apply text-base px-5 py-3;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-100 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-300 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-ink-50;
+  }
+
+  .label {
+    @apply text-sm font-medium text-ink-700;
+  }
+
+  .divider {
+    @apply h-px w-full bg-ink-100;
+  }
+
+  .link {
+    @apply text-brand-700 hover:text-brand-800 underline-offset-4 hover:underline;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-brand-50 text-brand-700 border border-brand-100;
+  }
+
+  .badge-neutral {
+    @apply badge bg-ink-50 text-ink-700 border border-ink-100;
+  }
+
+  .badge-warn {
+    @apply badge bg-amber-50 text-amber-800 border border-amber-100;
+  }
+
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/60;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 21, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 21, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at top, black 30%, transparent 70%);
+  }
+}
+
+/* RTL utility helpers */
+html[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Hide scrollbars (for horizontal chip rows) */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
