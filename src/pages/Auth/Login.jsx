@@ -1,32 +1,45 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Mail, Lock, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import AuthShell from '../../components/auth/AuthShell.jsx';
 import Button from '../../components/ui/Button.jsx';
 import { Input } from '../../components/ui/Input.jsx';
 import { useI18n } from '../../i18n/I18nProvider.jsx';
 
-function GoogleIcon() {
-  return (
-    <svg className="h-4 w-4" viewBox="0 0 48 48" aria-hidden="true">
-      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6.1C12.4 13.5 17.7 9.5 24 9.5z"/>
-      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.7-9.9 6.7-17.4z"/>
-      <path fill="#FBBC05" d="M10.4 28.6c-.5-1.4-.7-2.9-.7-4.6 0-1.6.3-3.2.7-4.6l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.8-6.1z"/>
-      <path fill="#34A853" d="M24 48c6.5 0 12-2.2 15.9-5.9l-7.3-5.7c-2 1.4-4.6 2.2-8.6 2.2-6.3 0-11.6-4-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/>
-    </svg>
-  );
-}
+const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL;
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
 
 export default function Login() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: '', password: '', remember: true });
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   const onSubmit = (e) => {
     e.preventDefault();
+    setError('');
+
+    if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+      setError('Admin credentials are not configured. Copy .env.example to .env and fill it in.');
+      return;
+    }
+
     setLoading(true);
-    setTimeout(() => navigate('/dashboard'), 500);
+    setTimeout(() => {
+      const emailMatch = form.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      const passwordMatch = form.password === ADMIN_PASSWORD;
+
+      if (emailMatch && passwordMatch) {
+        if (form.remember) {
+          try { localStorage.setItem('yb.admin.session', '1'); } catch { /* ignore */ }
+        }
+        navigate('/dashboard');
+      } else {
+        setError('Wrong email or password. Try again.');
+        setLoading(false);
+      }
+    }, 350);
   };
 
   return (
@@ -34,9 +47,9 @@ export default function Login() {
       title={t('auth.loginTitle')}
       subtitle={t('auth.loginSubtitle')}
       footer={
-        <p className="text-center">
-          {t('auth.noAccount')}{' '}
-          <Link to="/register" className="link font-medium">{t('auth.signUp')}</Link>
+        <p className="text-center text-xs text-ink-400 inline-flex items-center gap-1.5">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          Admin access only.
         </p>
       }
     >
@@ -46,7 +59,7 @@ export default function Login() {
           type="email"
           required
           label={t('auth.email')}
-          placeholder="you@restaurant.com"
+          placeholder="admin@yourbrand.co"
           leftIcon={<Mail className="h-4 w-4" />}
           value={form.email}
           onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
@@ -62,6 +75,13 @@ export default function Login() {
           onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
         />
 
+        {error && (
+          <div className="flex items-start gap-2 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2.5 text-sm text-rose-700">
+            <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
         <div className="flex items-center justify-between text-sm">
           <label className="inline-flex items-center gap-2 text-ink-600">
             <input
@@ -72,7 +92,6 @@ export default function Login() {
             />
             {t('auth.remember')}
           </label>
-          <a href="#" className="link">{t('auth.forgot')}</a>
         </div>
 
         <Button
@@ -85,23 +104,6 @@ export default function Login() {
         >
           {loading ? t('common.loading') : t('auth.signIn')}
         </Button>
-
-        <div className="relative py-2 text-center text-xs text-ink-400">
-          <div className="absolute inset-x-0 top-1/2 h-px bg-ink-100" />
-          <span className="relative bg-cream-100 px-3">{t('auth.orContinue')}</span>
-        </div>
-
-        <Button
-          type="button"
-          variant="secondary"
-          size="lg"
-          className="w-full justify-center"
-          leftIcon={<GoogleIcon />}
-        >
-          {t('auth.google')}
-        </Button>
-
-        <p className="text-center text-xs text-ink-400">{t('auth.terms')}</p>
       </form>
     </AuthShell>
   );

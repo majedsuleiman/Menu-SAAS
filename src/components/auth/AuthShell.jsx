@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
 import Logo from '../ui/Logo.jsx';
 import LanguageSwitcher from '../ui/LanguageSwitcher.jsx';
+import { ShieldCheck, TrendingUp, Users, Wallet } from 'lucide-react';
 
 export default function AuthShell({ title, subtitle, children, footer }) {
   return (
@@ -13,7 +13,10 @@ export default function AuthShell({ title, subtitle, children, footer }) {
 
         <div className="flex-1 flex items-center justify-center py-10">
           <div className="w-full max-w-md">
-            <h1 className="heading-3 text-3xl">{title}</h1>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-brand-700">
+              <ShieldCheck className="h-3 w-3" /> Admin
+            </span>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink-900">{title}</h1>
             {subtitle && <p className="mt-2 text-ink-500">{subtitle}</p>}
             <div className="mt-8">{children}</div>
             {footer && <div className="mt-6 text-sm text-ink-500">{footer}</div>}
@@ -21,7 +24,7 @@ export default function AuthShell({ title, subtitle, children, footer }) {
         </div>
 
         <div className="text-xs text-ink-400">
-          © {new Date().getFullYear()} YourBrand
+          © {new Date().getFullYear()} YourBrand · Platform admin
         </div>
       </div>
 
@@ -32,25 +35,32 @@ export default function AuthShell({ title, subtitle, children, footer }) {
 
         <div className="relative h-full flex flex-col justify-between p-10 text-cream-50">
           <div className="max-w-md">
-            <p className="text-xs font-semibold uppercase tracking-widest text-brand-300">Coffee House</p>
-            <h2 className="mt-3 text-3xl font-semibold leading-tight">Menus that feel as good as your coffee.</h2>
-            <p className="mt-3 text-ink-100/80">Build, publish, and share beautiful digital menus that guests actually enjoy.</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-300">Platform admin</p>
+            <h2 className="mt-3 text-3xl font-semibold leading-tight">
+              Run your SaaS from a single, calm workspace.
+            </h2>
+            <p className="mt-3 text-ink-100/80">
+              Customers, subscriptions, plans, organizations and platform analytics — all in one place.
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-5">
-            <p className="text-sm text-ink-100/80">
-              "We rebuilt our entire menu in an afternoon. Our guests noticed immediately."
-            </p>
-            <div className="mt-4 flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white text-xs font-semibold">LR</span>
-              <div>
-                <p className="text-sm font-semibold">Layla Al-Rashid</p>
-                <p className="text-xs text-ink-100/60">Owner, Bloom Coffee</p>
-              </div>
-            </div>
+          <div className="grid grid-cols-3 gap-3">
+            <MiniStat icon={Wallet} label="MRR" value="$10.8K" />
+            <MiniStat icon={Users} label="Customers" value="614" />
+            <MiniStat icon={TrendingUp} label="Growth" value="+12%" />
           </div>
         </div>
       </aside>
+    </div>
+  );
+}
+
+function MiniStat({ icon: Icon, label, value }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-4">
+      <Icon className="h-4 w-4 text-brand-300" />
+      <p className="mt-2 text-lg font-semibold">{value}</p>
+      <p className="text-[10px] uppercase tracking-widest text-ink-100/60">{label}</p>
     </div>
   );
 }

@@ -1,3 +1,7 @@
+# =============================================================================
+# YourBrand SaaS Admin — .gitignore
+# =============================================================================
+
 # Dependencies
 node_modules/
 .pnp
@@ -19,7 +23,7 @@ out/
 .turbo/
 .swc/
 
-# Env files (never commit secrets)
+# Env files — NEVER commit real secrets
 .env
 .env.*
 !.env.example
@@ -53,5 +57,9 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
-# Claude Code local scratch
+# Claude Code / local tooling scratch
 .claude/
+.claude-code/
+scratchpad/
+tmp/
+temp/
